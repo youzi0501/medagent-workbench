@@ -39,3 +39,20 @@ npx tauri build                 # 完整 NSIS 安装包
 
 桌面版无浏览器 CORS 限制，模型配置直接填：
 `http://10.163.4.60:11434/v1`（医学 medgemma / 总结 qwen2.5-med）。
+
+## Windows 本机构建的已知阻塞（2026-11-27 实测）
+
+本机开启了 **Smart App Control**（智能应用控制，注册表
+`CI\Policy\VerifiedAndReputablePolicyState=1`），系统会拦截一切
+新编译的未签名 exe（Rust 构建脚本报 os error 4551）。MSVC 工具链与
+`build-desktop.bat`（自动加载 vcvars64）都已就绪，只差这一步：
+
+```powershell
+# 管理员 PowerShell（注意：SAC 关闭后无法重新开启，需重装系统）
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy" `
+  -Name VerifiedAndReputablePolicyState -Value 0
+# 重启后：cd apps/desktop && cmd /c build-desktop.bat
+```
+
+推荐路线：按项目定位**在 Linux 侧构建**（见上文 Linux 章节 / 服务器），
+Windows 仅作开发预览（pnpm dev）。
