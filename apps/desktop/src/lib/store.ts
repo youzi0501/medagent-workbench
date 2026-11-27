@@ -2,11 +2,12 @@ import { create } from "zustand";
 import { detectInitialLocale, LOCALE_KEY } from "@/i18n/config";
 import { isMacUA, isTauri, trafficLightsPresent } from "./tauri";
 
-export type Theme = "light" | "warm" | "dark" | "system";
+export type Theme = "light" | "warm" | "medical" | "dark" | "system";
 /** The palette actually on screen: "system" resolves to light or dark. */
 export type ResolvedTheme = Exclude<Theme, "system">;
 
-export const THEMES: readonly Theme[] = ["light", "warm", "dark", "system"];
+/** Medical first: it is the medical workbench's default look (index.css). */
+export const THEMES: readonly Theme[] = ["medical", "light", "warm", "dark", "system"];
 
 /** Other looks for the warm and dark themes (index.css, `data-variant`). The
  *  first of each is the default. */
@@ -48,14 +49,16 @@ export const INSPECTOR_MAX = 960;
 export const INSPECTOR_DEFAULT = 560;
 
 function initialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "medical";
   const saved = window.localStorage.getItem(THEME_KEY);
-  if (saved === "light" || saved === "warm" || saved === "dark" || saved === "system") return saved;
+  if (saved === "light" || saved === "warm" || saved === "medical" || saved === "dark" || saved === "system") return saved;
   const legacy = window.localStorage.getItem(LEGACY_THEME_KEY);
   if (legacy === "dark") return "dark";
   if (legacy === "light") return "warm";
   const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-  return prefersDark ? "dark" : "light";
+  // 医学工作台默认深色 IDE 风格（类 ZCode），用户可在设置中切换。
+  return "dark";
+  void prefersDark;
 }
 
 function initialSidebarWidth(): number {
@@ -160,7 +163,12 @@ export const useUiStore = create<UiState>((set, get) => ({
   locale: detectInitialLocale(),
   inspectorOpen: true,
   sidebarCollapsed:
-    typeof window !== "undefined" && window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1",
+    // 图标窄栏（类 IDE）：默认收起，用户展开后记忆偏好。
+    typeof window !== "undefined"
+      ? window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === null
+        ? true
+        : window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1"
+      : true,
   sidebarWidth: initialSidebarWidth(),
   isFullscreen: false,
   paletteOpen: false,

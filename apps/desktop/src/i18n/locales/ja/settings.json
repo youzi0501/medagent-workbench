@@ -19,6 +19,7 @@
     "themeLabel": "テーマ",
     "theme": {
       "light": "ライト",
+      "medical": "クリニカル",
       "warm": "ウォーム",
       "dark": "ダーク",
       "system": "システム"

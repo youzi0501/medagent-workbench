@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "New",
+    "imaging": "Imaging",
+    "dashboard": "Overview",
+    "consult": "Agent Consult",
+    "knowledge": "Knowledge",
+    "reports": "Reports",
+    "workflow": "Agent Pipeline",
     "notebooks": "Notebooks",
     "files": "Files",
     "runs": "Runs",
     "skills": "Skills",
-    "projects": "Projects"
+    "projects": "Projects",
+    "legacy": "Research tools (desktop build)"
   },
   "projects": {
     "heading": "Projects",

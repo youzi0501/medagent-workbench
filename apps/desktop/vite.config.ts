@@ -8,6 +8,18 @@ const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  // 大模型接口的浏览器侧 CORS 代理：浏览器同源请求 /llm/*，由开发服务器
+  // 转发到 open.bigmodel.cn（Tauri 桌面端无 CORS 限制，不走此代理）。
+  server: {
+    proxy: {
+      "/llm": {
+        target: "https://open.bigmodel.cn",
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/llm/, ""),
+      },
+    },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },

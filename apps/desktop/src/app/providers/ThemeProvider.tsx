@@ -14,7 +14,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const resolved: ResolvedTheme = theme === "system" ? (media?.matches ? "dark" : "light") : theme;
       const root = document.documentElement;
       // The variant first: watchers of data-theme then read finished colours.
-      const variant = resolved === "light" ? null : variants[resolved];
+      // Only warm and dark have variants; light and medical go without one.
+      const variant = resolved in variants ? variants[resolved as keyof typeof variants] : null;
       if (variant) root.dataset.variant = variant;
       else delete root.dataset.variant;
       root.dataset.theme = resolved;

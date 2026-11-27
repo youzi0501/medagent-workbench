@@ -10,13 +10,26 @@ import { ProjectsPage } from "./routes/ProjectsPage";
 import { HistoryPage } from "./routes/HistoryPage";
 import { SettingsPage } from "./routes/SettingsPage";
 import { NotFound } from "./routes/NotFound";
+import { ImagingPage } from "./routes/ImagingPage";
+import { ReportsPage } from "./routes/ReportsPage";
+import { WorkflowPage } from "./routes/WorkflowPage";
+import { DashboardPage } from "./routes/DashboardPage";
+import { ConsultPage } from "./routes/ConsultPage";
+import { KnowledgePage } from "./routes/KnowledgePage";
 
 export const routes: RouteObject[] = [
   {
     path: "/",
     element: <AppShell />,
     children: [
-      { index: true, element: <Navigate to="/live" replace /> },
+      // 医学工作台主页：默认落在工作台总览，会话仍是通用智能体入口。
+      { index: true, element: <Navigate to="/dashboard" replace /> },
+      { path: "dashboard", element: <DashboardPage /> },
+      { path: "imaging", element: <ImagingPage /> },
+      { path: "reports", element: <ReportsPage /> },
+      { path: "consult", element: <ConsultPage /> },
+      { path: "workflow", element: <WorkflowPage /> },
+      { path: "knowledge", element: <KnowledgePage /> },
       { path: "live", element: <LiveSessionPage /> },
       { path: "live/:sessionId", element: <LiveSessionPage /> },
       { path: "example/:sessionId", element: <SessionPage /> },

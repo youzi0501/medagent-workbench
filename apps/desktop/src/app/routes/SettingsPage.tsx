@@ -12,6 +12,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Stethoscope,
 } from "lucide-react";
 import type {
   McpServer,
@@ -102,8 +103,15 @@ import appearanceCss from "@/components/settings/Appearance.module.css";
 import { CONTENT_FONT_MAX, CONTENT_FONT_MIN, THEME_VARIANTS, type Theme } from "@/lib/store";
 
 /** Appearance cubes in DSH's order (Light, Dark, System), with this app's
- *  warm palette beside light. */
+ *  warm palette beside light, and the medical workbench's clinical palette
+ *  (its default) first among the custom looks. */
+const IconClinicalOutlineMedium = ({ size, className }: { size?: number; className?: string }) => (
+  <Stethoscope size={size} className={className} strokeWidth={1.5} aria-hidden />
+);
+
 const THEME_CUBES: readonly { mode: Theme; Icon: typeof IconLightOutlineMedium }[] = [
+  // eslint-disable-next-line i18next/no-literal-string -- theme-mode keys, not display text
+  { mode: "medical", Icon: IconClinicalOutlineMedium },
   // eslint-disable-next-line i18next/no-literal-string -- theme-mode keys, not display text
   { mode: "light", Icon: IconLightOutlineMedium },
   // eslint-disable-next-line i18next/no-literal-string -- theme-mode keys, not display text
@@ -164,7 +172,8 @@ function SettingsPageContent() {
   // Warm and dark each come in a few variants; the picker shows the ones of
   // the theme on screen (with "system", the one the OS picked).
   const resolvedTheme = useUiStore((s) => s.resolvedTheme);
-  const variantTheme = resolvedTheme === "light" ? null : resolvedTheme;
+  // Only warm and dark have variant looks; light and medical do not.
+  const variantTheme = resolvedTheme === "warm" || resolvedTheme === "dark" ? resolvedTheme : null;
   const themeVariants = useUiStore((s) => s.themeVariants);
   const setThemeVariant = useUiStore((s) => s.setThemeVariant);
   const locale = useUiStore((s) => s.locale);

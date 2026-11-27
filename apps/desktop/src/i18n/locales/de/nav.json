@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "Neu",
+    "imaging": "Bildgebung",
+    "dashboard": "Übersicht",
+    "consult": "Agenten-Konsil",
+    "knowledge": "Wissen",
+    "reports": "Berichte",
+    "workflow": "Agenten-Pipeline",
     "notebooks": "Notebooks",
     "files": "Dateien",
     "runs": "Durchläufe",
     "skills": "Skills",
-    "projects": "Projekte"
+    "projects": "Projekte",
+    "legacy": "Forschung (Desktop-Build)"
   },
   "projects": {
     "heading": "Projekte",

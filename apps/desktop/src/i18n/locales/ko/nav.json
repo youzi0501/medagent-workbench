@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "새로 만들기",
+    "imaging": "영상 진단",
+    "dashboard": "워크벤치",
+    "consult": "에이전트 협진",
+    "knowledge": "지식베이스",
+    "reports": "리포트",
+    "workflow": "에이전트 파이프라인",
     "notebooks": "노트북",
     "files": "파일",
     "runs": "실행",
     "skills": "스킬",
-    "projects": "프로젝트"
+    "projects": "프로젝트",
+    "legacy": "리서치 도구(데스크톱 빌드)"
   },
   "projects": {
     "heading": "프로젝트",

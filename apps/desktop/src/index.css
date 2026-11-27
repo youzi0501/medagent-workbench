@@ -81,6 +81,36 @@
   --term-ansi-15: #e9e4da;
 }
 
+/* Medical — the clinical palette and the medical workbench's default: a calm
+   teal accent on cool whites, tuned for long reading sessions in the imaging
+   station. Same token contract as the other light themes; code-highlight and
+   terminal hues cascade from :root (warm), which sit fine on this ground. */
+[data-theme="medical"] {
+  --bg: #f1f6f6;
+  --surface: #fbfdfd;
+  --surface-2: #e9f1f1;
+  --border: #d5e3e3;
+  --border-faint: #e2eded;
+  --text: #1e2b2b;
+  --muted: #64807f;
+  --accent: #0f766e;
+  --accent-fg: #ffffff;
+  --link: #2563eb;
+  --warn: #b45309;
+  --ok: #047857;
+  --error: #be123c;
+  --series-1: #0f766e;
+  --series-2: #2563eb;
+  --series-3: #d97706;
+  --series-4: #7c3aed;
+  --series-5: #059669;
+  --series-6: #dc2626;
+  --series-7: #db2777;
+  --series-8: #0891b2;
+  --chart-grid: #d5e3e3;
+  --chart-axis: #a3c1c0;
+}
+
 /* Light — clean white with neutral (cool) grays and a blue accent (the warm
    terracotta belongs to the warm theme); same chart hues as warm since both
    sit on a white chart surface. */

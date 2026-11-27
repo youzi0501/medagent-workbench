@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "新規",
+    "imaging": "画像診療",
+    "dashboard": "ワークベンチ",
+    "consult": "エージェント相談",
+    "knowledge": "ナレッジ",
+    "reports": "レポート",
+    "workflow": "エージェントフロー",
     "notebooks": "ノートブック",
     "files": "ファイル",
     "runs": "実行",
     "skills": "スキル",
-    "projects": "プロジェクト"
+    "projects": "プロジェクト",
+    "legacy": "研究ツール（デスクトップ版）"
   },
   "projects": {
     "heading": "プロジェクト",

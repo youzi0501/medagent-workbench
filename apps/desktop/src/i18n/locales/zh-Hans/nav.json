@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "新建",
+    "imaging": "影像工作站",
+    "dashboard": "工作台",
+    "consult": "智能体会诊",
+    "knowledge": "知识库",
+    "reports": "报告中心",
+    "workflow": "智能体编排",
     "notebooks": "笔记本",
     "files": "文件",
     "runs": "运行",
     "skills": "技能",
-    "projects": "项目"
+    "projects": "项目",
+    "legacy": "科研工具（需桌面端）"
   },
   "projects": {
     "heading": "项目",

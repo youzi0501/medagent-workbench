@@ -8,9 +8,14 @@ describe("uiStore theme", () => {
   });
 
   it("cycles theme and persists to localStorage", () => {
+    // Cycle order mirrors THEMES minus "system": medical, light, warm, dark.
     useUiStore.getState().toggleTheme();
     expect(useUiStore.getState().theme).toBe("dark");
     expect(window.localStorage.getItem("ai4s.theme.v2")).toBe("dark");
+
+    useUiStore.getState().toggleTheme();
+    expect(useUiStore.getState().theme).toBe("medical");
+    expect(window.localStorage.getItem("ai4s.theme.v2")).toBe("medical");
 
     useUiStore.getState().toggleTheme();
     expect(useUiStore.getState().theme).toBe("light");

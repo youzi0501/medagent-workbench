@@ -253,7 +253,7 @@ export const SETTINGS: readonly SettingDef[] = [
     section: "appearance",
     label: "appearance.themeLabel",
     kind: "enum",
-    options: ["light", "warm", "dark", "system"],
+    options: ["medical", "light", "warm", "dark", "system"],
     optionLabel: (v) => `appearance.theme.${v as Theme}`,
     read: async () => ui().theme,
     write: async (v) => ui().setTheme(v as Theme),

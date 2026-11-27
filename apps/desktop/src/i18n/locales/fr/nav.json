@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "Nouveau",
+    "imaging": "Imagerie",
+    "dashboard": "Tableau de bord",
+    "consult": "Consultation agents",
+    "knowledge": "Base de savoir",
+    "reports": "Comptes rendus",
+    "workflow": "Pipeline d'agents",
     "notebooks": "Notebooks",
     "files": "Fichiers",
     "runs": "Exécutions",
     "skills": "Compétences",
-    "projects": "Projets"
+    "projects": "Projets",
+    "legacy": "Outils de recherche (version bureau)"
   },
   "projects": {
     "heading": "Projets",

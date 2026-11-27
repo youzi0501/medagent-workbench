@@ -19,6 +19,7 @@
     "themeLabel": "Theme",
     "theme": {
       "light": "Light",
+      "medical": "Clinical",
       "warm": "Warm",
       "dark": "Dark",
       "system": "System"

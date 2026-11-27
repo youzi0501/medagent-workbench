@@ -19,6 +19,7 @@
     "themeLabel": "테마",
     "theme": {
       "light": "라이트",
+      "medical": "임상",
       "warm": "웜",
       "dark": "다크",
       "system": "시스템"

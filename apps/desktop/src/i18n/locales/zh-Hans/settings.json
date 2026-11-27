@@ -19,6 +19,7 @@
     "themeLabel": "主题",
     "theme": {
       "light": "浅色",
+      "medical": "临床",
       "warm": "暖色",
       "dark": "深色",
       "system": "跟随系统"

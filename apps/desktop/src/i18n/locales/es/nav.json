@@ -13,11 +13,18 @@
   },
   "items": {
     "new": "Nuevo",
+    "imaging": "Imagenología",
+    "dashboard": "Panel",
+    "consult": "Consulta agentes",
+    "knowledge": "Conocimiento",
+    "reports": "Informes",
+    "workflow": "Flujo de agentes",
     "notebooks": "Cuadernos",
     "files": "Archivos",
     "runs": "Ejecuciones",
     "skills": "Habilidades",
-    "projects": "Proyectos"
+    "projects": "Proyectos",
+    "legacy": "Herramientas de investigación (versión escritorio)"
   },
   "projects": {
     "heading": "Proyectos",

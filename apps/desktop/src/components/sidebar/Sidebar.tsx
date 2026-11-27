@@ -5,14 +5,20 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
 import {
   Archive,
+  BookOpen,
+  ClipboardList,
+  LayoutDashboard,
   Link2,
   FolderInput,
   FolderOpen,
   Pencil,
   Pin,
   Plus,
+  Scan,
+  Stethoscope,
   Terminal as TerminalIcon,
   Trash2,
+  Workflow,
 } from "lucide-react";
 import {
   IconArchiveOutlineRegular,
@@ -877,7 +883,7 @@ export function Sidebar({ project }: { project: Project }) {
                 <img src={logo} alt="" />
               </span>
               {/* eslint-disable-next-line i18next/no-literal-string -- product brand name, not translated across locales (see AGENTS.md) */}
-              <span className={css.brandName}>Open Science</span>
+              <span className={css.brandName}>医学智能体工作台</span>
             </span>
           </div>
           {!overlayTitlebar && collapseToggle}
@@ -896,6 +902,52 @@ export function Sidebar({ project }: { project: Project }) {
         )}
 
         <nav className={css.panelList}>
+          {/* 医学工作台核心入口：总览、影像、报告、会诊、流水线、知识库。 */}
+          <NavRow
+            icon={<LayoutDashboard size={16} strokeWidth={1.6} />}
+            label={t("items.dashboard")}
+            active={location.pathname.startsWith("/dashboard")}
+            onClick={() => navigate("/dashboard")}
+          />
+          <NavRow
+            icon={<Scan size={16} strokeWidth={1.6} />}
+            label={t("items.imaging")}
+            active={location.pathname.startsWith("/imaging")}
+            onClick={() => navigate("/imaging")}
+          />
+          <NavRow
+            icon={<ClipboardList size={16} strokeWidth={1.6} />}
+            label={t("items.reports")}
+            active={location.pathname.startsWith("/reports")}
+            onClick={() => navigate("/reports")}
+          />
+          <NavRow
+            icon={<Stethoscope size={16} strokeWidth={1.6} />}
+            label={t("items.consult")}
+            active={location.pathname.startsWith("/consult")}
+            onClick={() => navigate("/consult")}
+          />
+          <NavRow
+            icon={<Workflow size={16} strokeWidth={1.6} />}
+            label={t("items.workflow")}
+            active={location.pathname.startsWith("/workflow")}
+            onClick={() => navigate("/workflow")}
+          />
+          <NavRow
+            icon={<BookOpen size={16} strokeWidth={1.6} />}
+            label={t("items.knowledge")}
+            active={location.pathname.startsWith("/knowledge")}
+            onClick={() => navigate("/knowledge")}
+          />
+          {/* 分组标签：医学工作台六页在上，原项目的科研工具在下
+              （依赖桌面端内嵌运行时，浏览器开发模式下不可用）。 */}
+          <div
+            className={css.sectionLabel}
+            style={{ maxWidth: "100%", cursor: "default", fontSize: 10, letterSpacing: 1, marginTop: 6, opacity: 0.8 }}
+            aria-hidden="true"
+          >
+            {t("items.legacy")}
+          </div>
           {/* Notebook execution needs a local kernel — hidden in the web client. */}
           {!isGatewayWeb && (
             <NavRow
