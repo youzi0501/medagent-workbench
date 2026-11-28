@@ -5,7 +5,10 @@
  * 本地 Ollama/LM Studio 等均可），配置保存在 localStorage；未配置时上层
  * 功能回退到演示脚本（见 WorkflowPage/ImagingPage 的 fallback 分支）。
  * 密钥只留在本机，不经过任何第三方服务。
+ * VS Code webview 模式下请求经扩展宿主转发（见 ./vscode.ts），无 CORS 限制。
  */
+
+import { llmFetch, mirrorToHost, seedFromHost } from "./vscode";
 
 export interface LlmConfig {
   /** 接口根地址，如 https://open.bigmodel.cn/api/paas/v4 。 */
@@ -44,12 +47,15 @@ export function getLlmConfig(): LlmConfig | null {
 }
 
 export function saveLlmConfig(cfg: LlmConfig): void {
-  window.localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  const raw = JSON.stringify(cfg);
+  window.localStorage.setItem(CFG_KEY, raw);
+  mirrorToHost(CFG_KEY, raw);
   emitChange();
 }
 
 export function clearLlmConfig(): void {
   window.localStorage.removeItem(CFG_KEY);
+  mirrorToHost(CFG_KEY, null);
   emitChange();
 }
 
@@ -57,11 +63,17 @@ export function clearLlmConfig(): void {
 export function bumpAgentRuns(): number {
   const n = Number(window.localStorage.getItem(RUNS_KEY) ?? "0") + 1;
   window.localStorage.setItem(RUNS_KEY, String(n));
+  mirrorToHost(RUNS_KEY, String(n));
   return n;
 }
 
 export function getAgentRuns(): number {
   return Number(window.localStorage.getItem(RUNS_KEY) ?? "0");
+}
+
+/** VS Code 模式启动时从扩展宿主回灌配置与计数（浏览器模式为空操作）。 */
+export function seedLlmState(): Promise<void> {
+  return seedFromHost([CFG_KEY, RUNS_KEY]);
 }
 
 /** 订阅配置变化（配置弹窗保存后各页面即时刷新引擎状态）。 */
@@ -175,7 +187,7 @@ export async function chat(messages: ChatMessage[], opts: ChatOptions = {}): Pro
   if (!cfg) throw new Error("LLM_NOT_CONFIGURED");
   const anth = isAnthropic(cfg.baseUrl);
   const useModel = pickModel(cfg, opts);
-  const res = await fetch(anth ? anthropicUrl(cfg.baseUrl) : endpoint(cfg.baseUrl), {
+  const res = await llmFetch(anth ? anthropicUrl(cfg.baseUrl) : endpoint(cfg.baseUrl), {
     method: "POST",
     headers: anth
       ? anthropicHeaders(cfg.apiKey)
@@ -213,7 +225,7 @@ export async function chatStream(
   if (!cfg) throw new Error("LLM_NOT_CONFIGURED");
   const anth = isAnthropic(cfg.baseUrl);
   const useModel = pickModel(cfg, opts);
-  const res = await fetch(anth ? anthropicUrl(cfg.baseUrl) : endpoint(cfg.baseUrl), {
+  const res = await llmFetch(anth ? anthropicUrl(cfg.baseUrl) : endpoint(cfg.baseUrl), {
     method: "POST",
     headers: anth
       ? anthropicHeaders(cfg.apiKey)

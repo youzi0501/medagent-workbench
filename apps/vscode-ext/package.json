@@ -1,0 +1,37 @@
+{
+  "name": "medagent-workbench",
+  "displayName": "医学智能体工作台",
+  "description": "医学影像（CT）阅片、多智能体会诊与报告生成工作台：五智能体流水线 + 大模型接入（OpenAI 兼容 / Anthropic 协议），请求经扩展宿主直连无 CORS 限制。",
+  "version": "0.7.1",
+  "publisher": "youzi0501",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "medagent.open",
+        "title": "打开医学智能体工作台"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "tsc -p ./ && node ./scripts/copy-web.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  }
+}

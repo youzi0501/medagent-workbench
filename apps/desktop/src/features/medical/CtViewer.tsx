@@ -4,6 +4,7 @@ import { Crosshair, Ruler, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { applyWindow, makeSlice, type PhantomSlice } from "./phantom";
 import { presetsForBodyPart, type CtStudy } from "./data";
+import { assetUrl } from "./vscode";
 import css from "./Medical.module.css";
 
 /** 影像坐标 → 屏幕坐标的显示比例（mm/px，体模标称；真实数据用 study.mmPerPx）。 */
@@ -49,7 +50,7 @@ export function CtViewer({
   );
 
   // 图像源（真实 DICOM 导出或用户上传）：加载后转伪 HU，复用整条调窗管线。
-  const imageSrc = study.dataUrl ?? study.imageUrl;
+  const imageSrc = study.dataUrl ?? (study.imageUrl ? assetUrl(study.imageUrl) : undefined);
   const isImageStudy = !!imageSrc;
   const [imgSlice, setImgSlice] = useState<PhantomSlice | null>(null);
   useEffect(() => {

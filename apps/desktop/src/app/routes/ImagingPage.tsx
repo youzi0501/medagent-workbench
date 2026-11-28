@@ -16,6 +16,7 @@ import {
   type ContentPart,
   type LlmConfig,
 } from "@/features/medical/llm";
+import { assetUrl } from "@/features/medical/vscode";
 
 /** 演示模式下逐条“检出”病灶的节拍（ms）。 */
 const FINDING_STEP_MS = 1100;
@@ -174,7 +175,7 @@ export function ImagingPage() {
     try {
       let dataUrl = study.dataUrl;
       if (!dataUrl && study.imageUrl) {
-        const blob = await fetch(study.imageUrl).then((r) => r.blob());
+        const blob = await fetch(assetUrl(study.imageUrl)).then((r) => r.blob());
         dataUrl = await new Promise<string>((resolve) => {
           const fr = new FileReader();
           fr.onload = () => resolve(String(fr.result));

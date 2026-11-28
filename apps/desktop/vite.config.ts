@@ -6,20 +6,22 @@ import pkg from "./package.json";
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
   // 大模型接口的浏览器侧 CORS 代理：浏览器同源请求 /llm/*，由开发服务器
-  // 转发到 open.bigmodel.cn（Tauri 桌面端无 CORS 限制，不走此代理）。
+  // 转发到 open.bigmodel.cn（Tauri 桌面端与 VS Code 扩展无 CORS 限制，不走此代理）。
   server: {
     proxy: {
       "/llm": {
         target: "https://open.bigmodel.cn",
         changeOrigin: true,
         secure: true,
-        rewrite: (path) => path.replace(/^\/llm/, ""),
+        rewrite: (path: string) => path.replace(/^\/llm/, ""),
       },
     },
   },
+  // vscode 模式：产物给扩展 webview 加载，相对基址 + 独立输出目录。
+  ...(mode === "vscode" ? { base: "./", build: { outDir: "dist-vscode", emptyOutDir: true } } : {}),
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
@@ -48,4 +50,4 @@ export default defineConfig({
     // computer-use serve channel needs it today; it costs nothing elsewhere.
     execArgv: ["--expose-gc"],
   },
-});
+}));

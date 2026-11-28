@@ -1,4 +1,5 @@
-import { createBrowserRouter, Navigate, type RouteObject } from "react-router-dom";
+import { createBrowserRouter, createHashRouter, Navigate, type RouteObject } from "react-router-dom";
+import { IN_VSCODE } from "@/features/medical/vscode";
 import { AppShell } from "./layout/AppShell";
 import { SessionPage } from "./routes/SessionPage";
 import { LiveSessionPage } from "./routes/LiveSessionPage";
@@ -46,4 +47,6 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const router = createBrowserRouter(routes);
+// VS Code webview 没有可路由的路径（origin 是虚拟资源域），改用 hash 路由；
+// 浏览器演示保持 history 路由不变。
+export const router = IN_VSCODE ? createHashRouter(routes) : createBrowserRouter(routes);
