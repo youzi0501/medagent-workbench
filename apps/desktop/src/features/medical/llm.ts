@@ -24,13 +24,23 @@ const CFG_KEY = "ai4s.medical.llm";
 const RUNS_KEY = "ai4s.medical.runs";
 
 /** 常用预设：下拉快捷选择，仍可自由编辑。 */
-export const LLM_PRESETS: { label: string; baseUrl: string; model: string; summaryModel?: string }[] = [
-  { label: "实验室服务器 Ollama", baseUrl: "http://10.163.4.60:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med" },
+export interface LlmPreset {
+  label: string;
+  baseUrl: string;
+  model: string;
+  summaryModel?: string;
+  /** true = 该服务无需 API Key（Ollama），选中时自动填占位密钥。 */
+  noKey?: boolean;
+}
+
+export const LLM_PRESETS: LlmPreset[] = [
+  { label: "实验室服务器 Ollama", baseUrl: "http://10.163.4.60:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med", noKey: true },
+  { label: "服务器模型·SSH隧道", baseUrl: "http://localhost:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med", noKey: true },
   { label: "智谱 GLM Coding Plan", baseUrl: "https://open.bigmodel.cn/api/anthropic", model: "GLM-5.3-Flash" },
   { label: "智谱 GLM", baseUrl: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4.7" },
   { label: "DeepSeek", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat" },
   { label: "Moonshot", baseUrl: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
-  { label: "本地 Ollama", baseUrl: "http://localhost:11434/v1", model: "qwen2.5:7b" },
+  { label: "本地 Ollama", baseUrl: "http://localhost:11434/v1", model: "qwen2.5:7b", noKey: true },
 ];
 
 export function getLlmConfig(): LlmConfig | null {

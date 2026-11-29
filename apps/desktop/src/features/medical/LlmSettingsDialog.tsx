@@ -76,6 +76,8 @@ export function LlmSettingsDialog({ open, onClose }: { open: boolean; onClose: (
                     setBaseUrl(p.baseUrl);
                     setModel(p.model);
                     setSummaryModel(p.summaryModel ?? "");
+                    // Ollama 类服务不校验密钥，但表单要求非空：自动填占位值。
+                    if (p.noKey && !apiKey) setApiKey("ollama");
                   }}
                 >
                   {p.label}
