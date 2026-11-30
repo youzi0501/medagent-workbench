@@ -34,7 +34,7 @@ export interface LlmPreset {
 }
 
 export const LLM_PRESETS: LlmPreset[] = [
-  { label: "实验室服务器 Ollama", baseUrl: "http://10.163.4.60:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med", noKey: true },
+  { label: "实验室服务器 Ollama", baseUrl: "http://10.14.6.11:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med", noKey: true },
   { label: "服务器模型·SSH隧道", baseUrl: "http://localhost:11434/v1", model: "medgemma", summaryModel: "qwen2.5-med", noKey: true },
   { label: "智谱 GLM Coding Plan", baseUrl: "https://open.bigmodel.cn/api/anthropic", model: "GLM-5.3-Flash" },
   { label: "智谱 GLM", baseUrl: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4.7" },
