@@ -126,7 +126,12 @@ export function ConsultPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-text">{a.name}</span>
-                    <span className="block truncate text-[10.5px] text-muted">{a.model}</span>
+                    <span className="block truncate text-[10.5px] text-muted">
+                      {/* 显示实际承担该角色的模型：诊断链路主模型，报告/质控走总结模型。 */}
+                      {a.role === "report" || a.role === "review"
+                        ? cfg?.summaryModel || cfg?.model || a.model
+                        : cfg?.model || a.model}
+                    </span>
                   </span>
                 </button>
               );

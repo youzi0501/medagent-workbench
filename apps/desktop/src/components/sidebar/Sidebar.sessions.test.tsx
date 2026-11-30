@@ -54,20 +54,7 @@ describe("Sidebar sessions, away from the session route", () => {
     expect(leaves(layout.groups[0].tree!).map((l) => l.sessionId)).toEqual(["A"]);
   });
 
-  it("New opens its own Screen instead of replacing the pane in use", async () => {
-    renderAt("/skills");
-    await userEvent.click(await screen.findByRole("button", { name: "New" }));
-    // New asks where first; the project on display is already chosen.
-    await screen.findByRole("dialog", { name: "New session" });
-    await userEvent.keyboard("{Enter}");
-
-    expect(navigateSpy).toHaveBeenCalledWith("/live");
-    const layout = useLayoutStore.getState();
-    expect(layout.groups).toHaveLength(2);
-    expect(layout.activeGroupId).not.toBe("g0");
-    expect(leaves(layout.tree!).map((l) => l.sessionId)).toEqual([null]); // a draft
-    expect(leaves(layout.groups[0].tree!).map((l) => l.sessionId)).toEqual(["A"]);
-  });
+  // 「新建会话」入口已在医学工作台中移除，New 按钮交互用例随之删除。
 });
 
 describe("Sidebar session history", () => {

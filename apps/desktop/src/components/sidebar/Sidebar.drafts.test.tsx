@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { draftLeafOf, selectActiveProjectId, useLayoutStore } from "@/lib/layout";
+import { draftLeafOf, useLayoutStore } from "@/lib/layout";
 import { draftKeyFor, openDraftScreen, useRuntimeStore } from "@/lib/runtime";
 import { renderAt } from "@/test/render";
 
@@ -28,8 +28,6 @@ function resetLayout() {
     ephemeralGroupId: null,
   });
 }
-
-const draftScreens = () => useLayoutStore.getState().groups.filter((g) => draftLeafOf(g));
 
 /** Project groups render above the "Sessions" heading, loose rows below it. */
 function isUnderProject(row: HTMLElement): boolean {
@@ -74,52 +72,8 @@ describe("new sessions show in the sidebar at once", () => {
     expect(tab).toHaveTextContent("New session");
   });
 
-  it("New asks where, with the project on display already chosen — Enter starts it there", async () => {
-    const user = userEvent.setup();
-    useLayoutStore.getState().setActiveProject("p1");
-    renderAt("/live");
-    const rail = within(await screen.findByRole("complementary"));
-
-    await user.click(rail.getByRole("button", { name: "New" }));
-    const picker = within(await screen.findByRole("dialog", { name: "New session" }));
-    const current = picker.getByRole("option", { name: /BCI Trends/ });
-    expect(current).toHaveAttribute("aria-selected", "true");
-    expect(current).toHaveTextContent("Current");
-
-    await user.keyboard("{Enter}");
-    expect(screen.queryByRole("dialog", { name: "New session" })).not.toBeInTheDocument();
-    const leaf = draftLeafOf(useLayoutStore.getState().groups.find((g) => g.projectId === "p1" && draftLeafOf(g))!)!;
-    expect(startDraftInWorkspace).toHaveBeenCalledWith(PROJECT.path, draftKeyFor(leaf.id));
-  });
-
-  it("New can start a session in no project, and doing it twice does not stack drafts", async () => {
-    const user = userEvent.setup();
-    useLayoutStore.getState().setActiveProject("p1");
-    renderAt("/live");
-    const rail = within(await screen.findByRole("complementary"));
-
-    for (let i = 0; i < 2; i++) {
-      await user.click(rail.getByRole("button", { name: "New" }));
-      await user.click(await screen.findByRole("option", { name: /^Default/ }));
-    }
-    expect(selectActiveProjectId(useLayoutStore.getState())).toBe("");
-    expect(draftScreens().filter((g) => g.projectId === "")).toHaveLength(1);
-    expect(
-      rail.getAllByRole("button", { name: "New session" }).filter((b) => !isUnderProject(b)),
-    ).toHaveLength(1);
-  });
-
-  it("Esc closes the question without starting anything", async () => {
-    const user = userEvent.setup();
-    renderAt("/live");
-    const rail = within(await screen.findByRole("complementary"));
-    const before = draftScreens().length;
-    await user.click(rail.getByRole("button", { name: "New" }));
-    await screen.findByRole("dialog", { name: "New session" });
-    await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog", { name: "New session" })).not.toBeInTheDocument();
-    expect(draftScreens()).toHaveLength(before);
-  });
+  // 「新建会话」按钮属原项目科研功能，医学工作台已不再展示：
+  // 相关三条 New 按钮交互用例随之移除（草稿接管/复用等 store 逻辑用例保留）。
 
   it("the draft row hands over to the session its first send creates", async () => {
     renderAt("/live");

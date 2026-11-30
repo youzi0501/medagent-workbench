@@ -40,7 +40,7 @@ export const MEDICAL_AGENTS: MedicalAgent[] = [
     summary: "读取申请单与患者信息，核对检查部位与禁忌证，生成结构化预检摘要。",
     inputs: ["检查申请单", "患者信息"],
     outputs: ["预检摘要", "流程任务清单"],
-    model: "glm-4.7",
+    model: "medgemma",
     prompt:
       "你是放射科预检分诊助手。阅读检查申请单，核对患者年龄、性别、临床诊断与检查部位是否一致，" +
       "标记妊娠、肾功能不全等对比剂禁忌风险，输出结构化预检摘要与待办清单。不给出诊断结论。",
@@ -54,7 +54,7 @@ export const MEDICAL_AGENTS: MedicalAgent[] = [
     summary: "对 CT 序列执行预处理与病灶检出，输出带坐标的影像所见清单。",
     inputs: ["CT 序列", "预检摘要"],
     outputs: ["影像所见清单", "病灶标注坐标"],
-    model: "glm-4.7-vision",
+    model: "medgemma",
     prompt:
       "你是医学影像分析助手。按读片规范逐层浏览 CT 序列：先整体后局部，先平扫后增强。" +
       "对每个可疑病灶记录所在层面、位置、大小（长径×短径，mm）、密度（HU 值）与边缘特征，" +
@@ -69,7 +69,7 @@ export const MEDICAL_AGENTS: MedicalAgent[] = [
     summary: "结合临床信息与影像所见，给出鉴别诊断建议与置信度，附循证依据。",
     inputs: ["影像所见清单", "临床信息"],
     outputs: ["鉴别诊断建议", "循证依据引用"],
-    model: "glm-4.7",
+    model: "medgemma",
     prompt:
       "你是放射科诊断建议助手。基于影像所见与临床信息列出不超过 3 项鉴别诊断，" +
       "按可能性排序并给出置信度（高/中/低），每项附诊断依据与建议的进一步检查。" +
@@ -84,7 +84,7 @@ export const MEDICAL_AGENTS: MedicalAgent[] = [
     summary: "按报告模板将影像所见与诊断建议整理为结构化报告草稿。",
     inputs: ["影像所见清单", "诊断建议", "报告模板"],
     outputs: ["报告草稿（检查所见 + 影像诊断）"],
-    model: "glm-4.7",
+    model: "qwen2.5-med",
     prompt:
       "你是放射报告书写助手。严格按所选模板生成报告：检查所见按解剖顺序描述，" +
       "使用规范医学术语，阳性所见在前、重要阴性所见在后；影像诊断与所见一一对应，" +
@@ -99,7 +99,7 @@ export const MEDICAL_AGENTS: MedicalAgent[] = [
     summary: "对报告草稿执行质控校验（遗漏、矛盾、术语），提示需医生复核的项目。",
     inputs: ["报告草稿"],
     outputs: ["质控意见", "复核标记"],
-    model: "glm-4.7",
+    model: "qwen2.5-med",
     prompt:
       "你是报告质控助手。逐条核对报告草稿：所见与诊断是否一一对应，测量值单位是否规范，" +
       "是否存在描述矛盾或遗漏检查部位，是否符合模板结构。输出质控意见清单并标注需人工复核处。" +

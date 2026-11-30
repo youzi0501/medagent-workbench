@@ -27,17 +27,12 @@ import {
   IconEllipsisOutlineRegular,
   IconFlatListOutlineRegular,
   IconFolderCloseRegular,
-  IconFolderOpenOutlineRegular,
   IconFolderOpenRegular,
-  IconListPenOutlineRegular,
-  IconNewChatOutlineMedium,
   IconNewChatOutlineRegular,
   IconPanelLeftOutlineRegular,
-  IconPlayOutlineRegular,
   IconProjectAddOutlineRegular,
   IconSearchOutlineRegular,
   IconSettingsOutlineMedium,
-  IconSkillOutlineRegular,
   IconTrashOutlineRegular,
   IconTriangleRightFillRegular,
 } from "@/components/icons/dsh";
@@ -889,17 +884,7 @@ export function Sidebar({ project }: { project: Project }) {
           {!overlayTitlebar && collapseToggle}
         </div>
 
-        {/* A read-only web token can't create sessions — hide the entry. */}
-        {!webReadOnly && (
-          <button className={css.newSession} onClick={() => setPicking(true)} aria-label={t("items.new")}>
-            <span className={css.newSessionLabelMask}>
-              <span className={css.newSessionContent}>
-                <IconNewChatOutlineMedium size={14} />
-                <span className={css.newSessionLabel}>{t("items.new")}</span>
-              </span>
-            </span>
-          </button>
-        )}
+        {/* 新建会话属原项目科研功能，医学工作台不展示（选择器逻辑随区域隐藏保留）。 */}
 
         <nav className={css.panelList}>
           {/* 医学工作台核心入口：总览、影像、报告、会诊、流水线、知识库。 */}
@@ -939,45 +924,12 @@ export function Sidebar({ project }: { project: Project }) {
             active={location.pathname.startsWith("/knowledge")}
             onClick={() => navigate("/knowledge")}
           />
-          {/* 分组标签：医学工作台六页在上，原项目的科研工具在下
-              （依赖桌面端内嵌运行时，浏览器开发模式下不可用）。 */}
-          <div
-            className={css.sectionLabel}
-            style={{ maxWidth: "100%", cursor: "default", fontSize: 10, letterSpacing: 1, marginTop: 6, opacity: 0.8 }}
-            aria-hidden="true"
-          >
-            {t("items.legacy")}
-          </div>
-          {/* Notebook execution needs a local kernel — hidden in the web client. */}
-          {!isGatewayWeb && (
-            <NavRow
-              icon={<IconListPenOutlineRegular size={16} />}
-              label={t("items.notebooks")}
-              active={location.pathname.startsWith("/notebooks")}
-              onClick={() => navigate("/notebooks")}
-            />
-          )}
-          <NavRow
-            icon={<IconFolderOpenOutlineRegular size={16} />}
-            label={t("items.files")}
-            active={location.pathname.startsWith("/files")}
-            onClick={() => navigate("/files")}
-          />
-          <NavRow
-            icon={<IconPlayOutlineRegular size={16} />}
-            label={t("items.runs")}
-            active={location.pathname.startsWith("/runs")}
-            onClick={() => navigate("/runs")}
-          />
-          <NavRow
-            icon={<IconSkillOutlineRegular size={16} />}
-            label={t("items.skills")}
-            active={location.pathname.startsWith("/skills")}
-            onClick={() => navigate("/skills")}
-          />
+          {/* 医学工作台即本产品本体：只保留六个医学页面入口。
+              原项目的科研工具（笔记/文件/运行/技能）与项目/会话区
+              已整体移除——它们依赖桌面端运行时，且严重干扰医学场景。 */}
         </nav>
 
-        <div className={css.regionArea}>
+        <div className={cn(css.regionArea, "hidden")}>
           {/* Section header (DSH WorkspaceBrowser): the title, an inline
               search that expands over the header, and the add action. */}
           <div className={css.sectionHeader}>

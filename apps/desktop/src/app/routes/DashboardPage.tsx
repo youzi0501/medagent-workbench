@@ -14,6 +14,7 @@ import {
 import { cn } from "@/lib/cn";
 import css from "@/features/medical/Medical.module.css";
 import { LlmSettingsDialog, LlmStatusBadge } from "@/features/medical/LlmSettingsDialog";
+import { ModelInfoDialog } from "@/features/medical/ModelInfoDialog";
 import { getAgentRuns, getLlmConfig, onLlmConfigChange, type LlmConfig } from "@/features/medical/llm";
 import { CT_STUDIES, INITIAL_REPORTS, MEDICAL_AGENTS, statusLabel } from "@/features/medical/data";
 
@@ -27,6 +28,7 @@ export function DashboardPage() {
   const { t } = useTranslation("pages");
   const navigate = useNavigate();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
   const [cfg, setCfg] = useState<LlmConfig | null>(getLlmConfig());
   const [runs, setRuns] = useState(getAgentRuns());
 
@@ -164,11 +166,20 @@ export function DashboardPage() {
               <Sparkles size={13} />
               {cfg ? t("medical.llm.settings") : t("medical.dashboard.engineSetup")}
             </button>
+            {/* eslint-disable i18next/no-literal-string -- 模型学术信息入口，专名不随语言切换 */}
+            <button
+              className={cn(css.btnGhost, "mt-2 w-full")}
+              onClick={() => setInfoOpen(true)}
+            >
+              模型详情 · 论文与更新
+            </button>
+            {/* eslint-enable i18next/no-literal-string */}
             <p className="mt-3 text-[10.5px] leading-relaxed text-muted">{t("medical.dashboard.enginePrivacy")}</p>
           </aside>
         </div>
       </div>
       <LlmSettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <ModelInfoDialog open={infoOpen} onClose={() => setInfoOpen(false)} />
     </div>
   );
 }

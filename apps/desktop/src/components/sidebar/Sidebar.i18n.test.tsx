@@ -8,12 +8,15 @@ import { renderAt } from "@/test/render";
 afterEach(() => useUiStore.getState().setLocale("en"));
 
 describe("Sidebar i18n", () => {
-  it("renders migrated nav labels and section heading in English", async () => {
-    renderAt("/files");
+  it("renders the medical workbench nav labels in English", async () => {
+    renderAt("/dashboard");
 
     const nav = await screen.findByRole("navigation");
-    expect(within(nav).getByText("Files")).toBeInTheDocument();
-    expect(screen.getByText("Sessions")).toBeInTheDocument();
+    // 医学工作台本体：六页导航 + 设置；原科研工具与项目/会话区已移除。
+    expect(within(nav).getByText("Overview")).toBeInTheDocument();
+    expect(within(nav).getByText("Imaging")).toBeInTheDocument();
+    expect(within(nav).getByText("Agent Consult")).toBeInTheDocument();
+    expect(within(nav).queryByText("Files")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
   });
 });
