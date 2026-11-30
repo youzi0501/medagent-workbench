@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Bot, Eraser, Send, Stethoscope, User } from "lucide-react";
+import { Bot, Eraser, ImagePlus, Send, Stethoscope, User, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import css from "@/features/medical/Medical.module.css";
 import { LlmSettingsDialog, LlmStatusBadge } from "@/features/medical/LlmSettingsDialog";
-import { bumpAgentRuns, chatStream, getLlmConfig, onLlmConfigChange, type ChatMessage, type LlmConfig } from "@/features/medical/llm";
+import { bumpAgentRuns, chatStream, getLlmConfig, onLlmConfigChange, type ChatMessage, type ContentPart, type LlmConfig } from "@/features/medical/llm";
 import { MEDICAL_AGENTS } from "@/features/medical/data";
 
 interface Turn {
   role: "user" | "assistant";
   text: string;
+  /** 用户随消息附带的图像（dataURL），交由医学模型视觉通道分析。 */
+  image?: string;
 }
 
 /**
@@ -27,6 +29,9 @@ export function ConsultPage() {
   /** 每个智能体独立的会话历史（id → 轮次）。 */
   const [history, setHistory] = useState<Record<string, Turn[]>>({});
   const [input, setInput] = useState("");
+  /** 待随下一条消息发送的图像（dataURL）。 */
+  const [attach, setAttach] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement | null>(null);
   const [streaming, setStreaming] = useState(false);
   const [streamText, setStreamText] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +54,14 @@ export function ConsultPage() {
     t("medical.consult.s3"),
   ];
 
+  /** 选图/贴图 → dataURL，挂在下一条消息上交给模型视觉通道。 */
+  const readImage = (file: File | undefined | null) => {
+    if (!file || !file.type.startsWith("image/")) return;
+    const fr = new FileReader();
+    fr.onload = () => setAttach(String(fr.result));
+    fr.readAsDataURL(file);
+  };
+
   const send = async (text: string) => {
     const q = text.trim();
     if (!q || streaming) return;
@@ -58,11 +71,21 @@ export function ConsultPage() {
     }
     setError(null);
     setInput("");
-    const userTurn: Turn = { role: "user", text: q };
+    const img = attach;
+    setAttach(null);
+    const userTurn: Turn = { role: "user", text: q, image: img ?? undefined };
     setHistory((h) => ({ ...h, [agentId]: [...(h[agentId] ?? []), userTurn] }));
     setStreaming(true);
     setStreamText("");
     bumpAgentRuns();
+    // 历史轮次按原样回放：带图的用户轮转回多模态部件，文本轮保持字符串。
+    const asContent = (t2: Turn): string | ContentPart[] =>
+      t2.image
+        ? [
+            { type: "text", text: t2.text },
+            { type: "image_url", image_url: { url: t2.image } },
+          ]
+        : t2.text;
     const messages: ChatMessage[] = [
       {
         role: "system",
@@ -71,8 +94,8 @@ export function ConsultPage() {
           " 你处于医生工作台的会诊对话模式：回答保持专业、结构化、简明；" +
           "始终使用规范医学术语并给出依据；结尾提醒内容仅供医生参考。用中文回答。",
       },
-      ...turns.map((t2) => ({ role: t2.role, content: t2.text }) as ChatMessage),
-      { role: "user", content: q },
+      ...turns.map((t2) => ({ role: t2.role, content: asContent(t2) }) as ChatMessage),
+      { role: "user", content: asContent(userTurn) },
     ];
     abortRef.current = new AbortController();
     try {
@@ -192,6 +215,10 @@ export function ConsultPage() {
                     {turn.role === "assistant" ? agent.name.replace("智能体", "") : t("medical.consult.me")}
                   </span>
                   <div className={cn(css.bubble, turn.role === "assistant" ? css.bubbleAgent : css.bubbleMe)}>
+                    {turn.image && (
+                      // eslint-disable-next-line i18next/no-literal-string -- 图片无障碍描述随图内容
+                      <img src={turn.image} alt="用户附图" className="mb-1.5 max-h-48 rounded-md border border-border" />
+                    )}
                     {turn.text}
                   </div>
                 </div>
@@ -226,10 +253,52 @@ export function ConsultPage() {
           </div>
 
           <div className="border-t border-border p-3">
+            {attach && (
+              <div className="mb-2 flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-2 py-1.5">
+                {/* eslint-disable-next-line i18next/no-literal-string -- 附图缩略图的替代文本 */}
+                <img src={attach} alt="待发送附图" className="h-10 w-10 rounded object-cover" />
+                {/* eslint-disable-next-line i18next/no-literal-string -- 功能提示 */}
+                <span className="flex-1 text-[11px] text-muted">已附加图像，发送后将由医学模型视觉分析</span>
+                <button
+                  className="text-muted hover:text-text"
+                  onClick={() => setAttach(null)}
+                  // eslint-disable-next-line i18next/no-literal-string -- aria 标签
+                  aria-label="移除附图"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            )}
             <div className="flex items-end gap-2">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                  readImage(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+              <button
+                className="inline-flex h-[44px] w-9 shrink-0 items-center justify-center rounded-lg border border-border text-muted hover:border-accent hover:text-accent"
+                onClick={() => fileRef.current?.click()}
+                // eslint-disable-next-line i18next/no-literal-string -- 操作提示
+                aria-label="附加图像"
+                title="附加图像（也可直接 Ctrl+V 粘贴）"
+              >
+                <ImagePlus size={15} />
+              </button>
               <textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                onPaste={(e) => {
+                  const f = Array.from(e.clipboardData.files).find((x) => x.type.startsWith("image/"));
+                  if (f) {
+                    e.preventDefault();
+                    readImage(f);
+                  }
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
