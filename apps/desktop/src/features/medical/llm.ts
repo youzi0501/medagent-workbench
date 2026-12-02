@@ -8,7 +8,7 @@
  * VS Code webview 模式下请求经扩展宿主转发（见 ./vscode.ts），无 CORS 限制。
  */
 
-import { llmFetch, mirrorToHost, seedFromHost } from "./vscode";
+import { IN_VSCODE, llmFetch, mirrorToHost, seedFromHost } from "./vscode";
 
 export interface LlmConfig {
   /** 接口根地址，如 https://open.bigmodel.cn/api/paas/v4 。 */
@@ -82,8 +82,14 @@ export function getAgentRuns(): number {
 }
 
 /** VS Code 模式启动时从扩展宿主回灌配置与计数（浏览器模式为空操作）。 */
-export function seedLlmState(): Promise<void> {
-  return seedFromHost([CFG_KEY, RUNS_KEY]);
+export async function seedLlmState(): Promise<void> {
+  await seedFromHost([CFG_KEY, RUNS_KEY]);
+  // VS Code 扩展首次运行且无任何配置：默认接入实验室服务器医学模型，
+  // 让工作台开箱即用（Ollama 不校验密钥，占位即可；用户可随时改配）。
+  if (IN_VSCODE && !getLlmConfig()) {
+    const p = LLM_PRESETS[0];
+    saveLlmConfig({ baseUrl: p.baseUrl, apiKey: "ollama", model: p.model, summaryModel: p.summaryModel });
+  }
 }
 
 /** 订阅配置变化（配置弹窗保存后各页面即时刷新引擎状态）。 */

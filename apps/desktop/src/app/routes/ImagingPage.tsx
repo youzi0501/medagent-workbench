@@ -187,7 +187,8 @@ export function ImagingPage() {
         {
           type: "text",
           text:
-            "你是放射科影像分析助手。请阅读这张 CT 图像，列出最多 5 条客观影像所见（定位 + 密度 + 形态），" +
+            `这是${study.bodyPart} CT 检查的断层图像（检查部位来自申请信息）。` +
+            "请按该部位读片规范列出最多 5 条客观影像所见（定位 + 密度 + 形态），" +
             "并给出每条的置信度。不做最终诊断，不编造未见到的结构。" +
             "严格只返回 JSON：{\"findings\":[{\"id\":\"F1\",\"finding\":\"…\",\"confidence\":\"high|medium|low\"}]}",
         },
