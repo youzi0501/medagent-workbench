@@ -470,6 +470,22 @@ export const CT_STUDIES: CtStudy[] = [
     imageUrl: "/ct/real-ect-f1.png",
     source: "pydicom-data（DICOM 标准补充示例）",
   },
+  {
+    id: "CT-REAL-FILM",
+    patientName: "外源胶片 · 头颅",
+    patientId: "FILM-DEID",
+    demographic: "已脱敏",
+    modality: "CT",
+    bodyPart: "头颅（真实胶片翻拍）",
+    clinicalHistory:
+      "临床胶片手机翻拍（用户提供，已脱敏）：从 20 余幅断层网格中自动裁出含病灶的单一层面，左侧颞枕叶区类圆形高密度灶。用于测试医学模型对非数据集来源真实图像的泛化能力。",
+    studyDate: "—",
+    sliceThickness: 5,
+    sliceCount: 1,
+    findings: [],
+    imageUrl: "/ct/real-film-slice.png",
+    source: "外源胶片翻拍（脱敏）",
+  },
 ];
 
 /** 报告生命周期状态。 */
