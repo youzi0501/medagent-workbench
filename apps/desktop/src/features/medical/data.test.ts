@@ -24,18 +24,17 @@ describe("医学领域数据（data）", () => {
     expect(MEDICAL_AGENTS[MEDICAL_AGENTS.length - 1].name).toContain("医生审核");
   });
 
-  it("示例检查：至少八例、覆盖头颅与胸部、含阴性病例与多发灶", () => {
-    expect(CT_STUDIES.length).toBeGreaterThanOrEqual(8);
+  it("检查列表：全部为真实 CT、覆盖头颅/胸部/腹部与阴性及胶片泛化来源", () => {
+    // 2.0 原则：工作台检查列表全部为真实 CT（公开教学数据集 + 外源胶片），
+    // 不再包含合成体模病例；体模引擎仅保留给单元测试与画布标注能力验证。
+    expect(CT_STUDIES.length).toBeGreaterThanOrEqual(5);
+    expect(CT_STUDIES.every((s) => !!s.imageUrl)).toBe(true);
     expect(CT_STUDIES.some((s) => s.bodyPart.includes("头颅"))).toBe(true);
     expect(CT_STUDIES.some((s) => s.bodyPart.includes("胸"))).toBe(true);
-    // 阴性病例（无病灶）：阴性读片是质控的重要场景。
+    expect(CT_STUDIES.some((s) => s.bodyPart.includes("腹"))).toBe(true);
+    // 阴性读片（真实阴性数据）与外源胶片泛化入口都在列。
     expect(CT_STUDIES.some((s) => s.findings.length === 0)).toBe(true);
-    // 多发灶病例。
-    expect(CT_STUDIES.some((s) => s.findings.length >= 2)).toBe(true);
-    // 高密度出血与低密度梗死并存（targetHu 分层）。
-    const hus = CT_STUDIES.flatMap((s) => s.findings.map((f) => f.targetHu ?? 0));
-    expect(hus.some((h) => h >= 60)).toBe(true);
-    expect(hus.some((h) => h > 0 && h <= 30)).toBe(true);
+    expect(CT_STUDIES.some((s) => s.id === "CT-REAL-FILM")).toBe(true);
     for (const s of CT_STUDIES) {
       expect(s.findings.every((f) => f.slice < s.sliceCount)).toBe(true);
       expect(s.findings.every((f) => f.id.length > 0)).toBe(true);
