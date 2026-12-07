@@ -171,9 +171,13 @@ export async function seedFromHost(keys: string[]): Promise<void> {
   }
 }
 
-/** public 静态资源（/ct/*.png 等）在 webview 里的可用地址。 */
+/** public 静态资源（/ct/*.png 等）在 webview 里的可用地址。
+ * 浏览器模式下按小时加版本参数，防止资源文件更新后被缓存命中旧图。 */
 export function assetUrl(p: string): string {
-  if (!IN_VSCODE) return p;
+  if (!IN_VSCODE) {
+    const v = Math.floor(Date.now() / 3600_000);
+    return p.includes("?") ? `${p}&v=${v}` : `${p}?v=${v}`;
+  }
   const base = (window as unknown as { __MEDAGENT_ASSET_BASE__?: string }).__MEDAGENT_ASSET_BASE__;
   if (!base) return p;
   return base + p.replace(/^\/+/, "");
